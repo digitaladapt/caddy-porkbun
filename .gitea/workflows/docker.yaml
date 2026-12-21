@@ -15,6 +15,7 @@ jobs:
       mode: release
       build-backend: bake
       bake-file: docker-bake.hcl
+      platforms: linux/amd64
       # Repo variable: DOCKERHUB_TARGET = digitaladapt/caddy-porkbun
       image-target: ${{ vars.DOCKERHUB_TARGET }}
       timeout-minutes: 60
