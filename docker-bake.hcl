@@ -25,7 +25,9 @@ variable "CADDY_VERSION" {
 }
 
 variable "PLATFORMS" {
-  default = "linux/amd64,linux/arm64"
+  # All homelab docker hosts are linux/amd64 (zenith, arcadia, nirvana).
+  # arm64 would need QEMU/binfmt on the runner for the xcaddy RUN step.
+  default = "linux/amd64"
 }
 
 group "default" {

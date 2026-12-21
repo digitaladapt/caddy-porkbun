@@ -9,7 +9,7 @@ Public CI-built Caddy image: official `caddy` + `replace-response` +
 
 ```bash
 docker buildx bake --print
-docker buildx bake --set CADDY_VERSION=2.11.9 --set PLATFORMS=linux/amd64
+docker buildx bake --set CADDY_VERSION=2.11.9
 ```
 
 See [AGENTS.md](AGENTS.md) for the release/update procedure and rules.
