@@ -1,0 +1,21 @@
+# TEMPLATE — move to .gitea/workflows/publish.yaml after review.
+
+name: Sync GitHub
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'feat**'
+      - 'fix**'
+      - 'cleanup**'
+      - 'chore**'
+
+jobs:
+  sync:
+    uses: private/ci/.gitea/workflows/sync-github.yaml@v1
+    with:
+      sync-target: ${{ vars.SYNC_GITHUB_TARGET }}
+
+    secrets:
+      SYNC_GITHUB_TOKEN: ${{ secrets.SYNC_GITHUB_TOKEN }}

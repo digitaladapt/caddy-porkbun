@@ -1,0 +1,26 @@
+# TEMPLATE — move to .gitea/workflows/docker.yaml after review.
+#
+# Push a v*.*.* tag → build and push the matching version tag + :latest to
+# Docker Hub. No develop builds: the image tags mirror official Caddy versions.
+
+name: Push Docker
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  docker:
+    uses: private/ci/.gitea/workflows/docker-publish.yaml@v1
+    with:
+      mode: release
+      build-backend: bake
+      bake-file: docker-bake.hcl
+      # Repo variable: DOCKERHUB_TARGET = digitaladapt/caddy-porkbun
+      image-target: ${{ vars.DOCKERHUB_TARGET }}
+      timeout-minutes: 60
+
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
