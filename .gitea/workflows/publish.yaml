@@ -1,4 +1,4 @@
-# TEMPLATE — move to .gitea/workflows/publish.yaml after review.
+# Sync GitHub - upload branch change to github, via the shared workflow
 
 name: Sync GitHub
 

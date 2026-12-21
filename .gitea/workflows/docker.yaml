@@ -1,5 +1,3 @@
-# TEMPLATE — move to .gitea/workflows/docker.yaml after review.
-#
 # Push a v*.*.* tag → build and push the matching version tag + :latest to
 # Docker Hub. No develop builds: the image tags mirror official Caddy versions.
 
